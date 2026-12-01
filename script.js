@@ -97,23 +97,86 @@ const annee = document.getElementById("currentYear");
 if (annee) annee.textContent = new Date().getFullYear();
 
 
-// Carrousels SHIPSEN : navigation par flèches, balayage tactile natif.
-document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+// Carrousels SHIPSEN : flèches, balayage tactile, pagination et compteur accessibles.
+document.querySelectorAll("[data-carousel]").forEach((carousel, carouselIndex) => {
   const track = carousel.querySelector("[data-track]");
   const prev = carousel.querySelector(".carousel-prev");
   const next = carousel.querySelector(".carousel-next");
   if (!track) return;
 
+  const cards = Array.from(track.children);
+  if (!cards.length) return;
+
+  const controls = document.createElement("div");
+  controls.className = "carousel-controls";
+  controls.setAttribute("aria-label", "Navigation du carrousel");
+
+  const pagination = document.createElement("div");
+  pagination.className = "carousel-pagination";
+  pagination.setAttribute("role", "group");
+  pagination.setAttribute("aria-label", "Choisir une carte");
+
+  const counter = document.createElement("span");
+  counter.className = "carousel-counter";
+  counter.setAttribute("aria-live", "polite");
+  counter.setAttribute("aria-atomic", "true");
+
+  const dots = cards.map((card, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "carousel-dot";
+    dot.setAttribute("aria-label", "Afficher l’élément " + (index + 1) + " sur " + cards.length);
+    dot.addEventListener("click", () => {
+      const firstLeft = cards[0].offsetLeft;
+      track.scrollTo({ left: card.offsetLeft - firstLeft, behavior: "smooth" });
+    });
+    pagination.appendChild(dot);
+    return dot;
+  });
+
+  controls.append(pagination, counter);
+  carousel.insertAdjacentElement("afterend", controls);
+
   const distance = () => Math.max(240, Math.round(track.clientWidth * 0.82));
   if (prev) prev.addEventListener("click", () => track.scrollBy({ left: -distance(), behavior: "smooth" }));
   if (next) next.addEventListener("click", () => track.scrollBy({ left: distance(), behavior: "smooth" }));
 
-  const updateArrows = () => {
-    const max = track.scrollWidth - track.clientWidth;
+  let activeIndex = 0;
+  let ticking = false;
+
+  const update = () => {
+    const max = Math.max(0, track.scrollWidth - track.clientWidth);
     if (prev) prev.disabled = track.scrollLeft <= 3;
     if (next) next.disabled = track.scrollLeft >= max - 3;
+
+    const firstLeft = cards[0].offsetLeft;
+    let nearest = 0;
+    let smallestDistance = Infinity;
+    cards.forEach((card, index) => {
+      const delta = Math.abs((card.offsetLeft - firstLeft) - track.scrollLeft);
+      if (delta < smallestDistance) {
+        smallestDistance = delta;
+        nearest = index;
+      }
+    });
+
+    if (nearest !== activeIndex || !counter.textContent) {
+      activeIndex = nearest;
+      counter.textContent = String(activeIndex + 1).padStart(2, "0") + " / " + String(cards.length).padStart(2, "0");
+      dots.forEach((dot, index) => {
+        if (index === activeIndex) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+    }
+    ticking = false;
   };
-  track.addEventListener("scroll", updateArrows, { passive: true });
-  window.addEventListener("resize", updateArrows);
-  updateArrows();
+
+  track.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", update);
+  update();
 });
