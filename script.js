@@ -206,7 +206,7 @@ document.querySelectorAll("[data-carousel]").forEach((carousel, carouselIndex) =
             behavior: "smooth"
           });
         }
-      }, 2500);
+      }, 4000);
     };
 
     const pauseForUser = () => {
