@@ -631,3 +631,112 @@ body{letter-spacing:-.08px}
 .faq-stack .faq-item[open] summary:after{content:"−"}
 .faq-stack .faq-item p{padding:0 0 20px;color:#68798b;font-size:13px;line-height:1.8}
 @media(max-width:760px){.faq-stack .faq-item{padding-inline:17px}.faq-stack .faq-item summary{min-height:64px;font-size:13px}}
+
+
+/* SHIPSEN — cartes services : finition éditoriale premium */
+#services.services-section{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 8% 18%,rgba(244,154,50,.075),transparent 32%),
+    radial-gradient(ellipse at 92% 82%,rgba(18,59,102,.07),transparent 34%),
+    #f4f7fa;
+}
+#services .section-heading{position:relative}
+#services .section-kicker:before{content:"";width:25px;height:2px;background:var(--orange);display:inline-block}
+#services .carousel-shell{align-items:stretch}
+#services .service-grid.horizontal-track{align-items:stretch;padding:12px 5px 28px;gap:18px}
+#services .service-grid.horizontal-track .service-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:440px;
+  padding:27px 28px 25px;
+  overflow:hidden;
+  border:1px solid rgba(16,47,78,.09);
+  border-radius:17px;
+  background:linear-gradient(155deg,#fff 0%,#fbfcfe 100%);
+  box-shadow:0 12px 32px rgba(7,27,51,.065);
+  transition:transform .45s cubic-bezier(.2,.75,.25,1),box-shadow .45s,border-color .35s;
+}
+#services .service-grid.horizontal-track .service-card:before{
+  content:"";position:absolute;inset:0 0 auto;height:4px;
+  background:linear-gradient(90deg,var(--orange),#ffd09a 58%,transparent);
+}
+#services .service-grid.horizontal-track .service-card:after{
+  content:"";position:absolute;width:190px;height:190px;right:-92px;top:95px;
+  border:1px solid rgba(244,154,50,.12);border-radius:50%;
+  box-shadow:0 0 0 18px rgba(244,154,50,.025),0 0 0 38px rgba(244,154,50,.018);
+  pointer-events:none;
+}
+#services .service-grid.horizontal-track .service-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(244,154,50,.48);
+  box-shadow:0 22px 48px rgba(7,27,51,.13);
+}
+#services .service-card-featured{
+  color:#fff!important;
+  border-color:#123b66!important;
+  background:linear-gradient(145deg,#0b2b50 0%,#071a30 100%)!important;
+  box-shadow:0 18px 42px rgba(6,23,43,.2)!important;
+}
+#services .service-card-featured:before{height:4px;background:linear-gradient(90deg,#f49a32,#ffd09a)}
+#services .service-card-featured:after{border-color:rgba(255,255,255,.12);box-shadow:0 0 0 18px rgba(255,255,255,.025),0 0 0 38px rgba(255,255,255,.018)}
+#services .service-topline{position:relative;z-index:1;font-size:9px;letter-spacing:1.8px}
+#services .service-symbol{
+  display:grid;place-items:center;width:36px;height:36px;
+  border:1px solid rgba(244,154,50,.35);border-radius:50%;
+  background:rgba(244,154,50,.09);font-size:18px;
+  transition:transform .35s,background .35s;
+}
+#services .service-card:hover .service-symbol{transform:rotate(45deg);background:rgba(244,154,50,.18)}
+#services .service-illustration{
+  z-index:1;flex:0 0 165px;width:100%;height:165px;margin:13px 0 17px;
+  border:1px solid rgba(16,47,78,.055);border-radius:13px;
+  background:linear-gradient(135deg,#f5f8fb,#fff);
+  overflow:hidden;
+}
+#services .service-card-featured .service-illustration{
+  border-color:rgba(255,255,255,.08);
+  background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));
+}
+#services .orbit{animation:shipsen-orbit 18s linear infinite}
+#services .orbit-two{animation-direction:reverse;animation-duration:24s}
+#services .shopping-bag{filter:drop-shadow(0 14px 15px rgba(7,27,51,.2));transition:transform .5s cubic-bezier(.2,.75,.25,1)}
+#services .service-card:hover .shopping-bag{transform:translateY(-7px) rotate(-4deg)}
+#services .parcel-front{transition:transform .5s cubic-bezier(.2,.75,.25,1)}
+#services .service-card:hover .parcel-front{transform:translate(5px,-5px) skewY(-7deg)}
+#services .route-path{animation:shipsen-route 3.5s ease-in-out infinite}
+#services .service-card h3{position:relative;z-index:1;margin-bottom:10px;font-size:clamp(21px,2vw,25px);line-height:1.25;letter-spacing:-.7px}
+#services .service-card>p{position:relative;z-index:1;font-size:12px;line-height:1.85}
+#services .service-card .text-link{
+  position:relative;z-index:1;align-self:flex-start;
+  display:inline-flex;align-items:center;gap:13px;
+  margin-top:auto;padding:12px 0 4px;
+  border-bottom:1px solid rgba(244,154,50,.4);
+  font-size:11px;letter-spacing:.1px;
+}
+#services .service-card .text-link span{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:rgba(244,154,50,.13);transition:transform .3s,background .3s}
+#services .service-card .text-link:hover span{transform:translateX(5px);background:rgba(244,154,50,.25)}
+#services .carousel-arrow{align-self:center;flex-shrink:0;width:40px;height:40px;border-color:rgba(11,43,80,.14);box-shadow:0 7px 20px rgba(7,27,51,.08)}
+#services .carousel-controls{margin-top:5px}
+#services .carousel-dot{width:6px;height:6px}
+#services .carousel-dot[aria-current="true"]{width:26px}
+@keyframes shipsen-orbit{to{transform:rotate(336deg)}}
+@keyframes shipsen-route{0%,100%{transform:rotate(-14deg) translateX(-3px);opacity:.65}50%{transform:rotate(-14deg) translateX(7px);opacity:1}}
+@media(max-width:760px){
+  #services .section-heading{margin-bottom:25px}
+  #services .service-grid.horizontal-track{gap:13px;padding:8px 3px 22px}
+  #services .service-grid.horizontal-track .service-card{
+    min-height:420px;padding:22px 19px 20px;border-radius:15px;
+  }
+  #services .service-illustration{flex-basis:145px;height:145px;margin:10px 0 14px}
+  #services .service-card h3{font-size:21px}
+  #services .service-card>p{font-size:12px}
+  #services .carousel-arrow{width:33px;height:33px;flex-basis:33px}
+}
+@media(prefers-reduced-motion:reduce){
+  #services .orbit,#services .route-path{animation:none}
+  #services .service-card,#services .shopping-bag,#services .parcel-front{transition:none}
+}
