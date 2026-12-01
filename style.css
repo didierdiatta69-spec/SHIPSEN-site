@@ -479,3 +479,18 @@ body{letter-spacing:-.08px}
   .tracking-layout { grid-template-columns: 1fr 1fr; gap: 32px; }
   .quote-layout { gap: 34px; }
 }
+
+
+/* Pages séparées SHIPSEN */
+.page-intro{padding-top:150px;padding-bottom:76px;background:linear-gradient(125deg,#06172b,#12385f);color:#fff;position:relative;overflow:hidden}
+.page-intro:after{content:"";position:absolute;right:-90px;top:-190px;width:430px;height:430px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 75px rgba(255,255,255,.02)}
+.page-intro .container{position:relative;z-index:1}
+.page-intro h1{max-width:800px;margin:18px 0;font-family:var(--font-display);font-size:clamp(38px,6vw,66px);line-height:1.08;letter-spacing:-2.5px}
+.page-intro> .container>p:last-child{max-width:650px;color:#dce7f2;font-size:15px;line-height:1.85}
+.contact-page{background:#f3f6f9}
+.contact-page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.contact-page-card{padding:38px;border:1px solid #e1e8ef;border-radius:17px;background:#fff;box-shadow:0 16px 45px rgba(12,39,67,.055)}
+.contact-page-icon{display:grid;place-items:center;width:52px;height:52px;margin-bottom:24px;border-radius:15px;background:#fff2e2;color:#b56a1c;font-size:25px}
+.contact-page-card h2{margin:10px 0 14px;font-family:var(--font-display);font-size:25px;color:var(--navy)}
+.contact-page-card>p:not(.section-kicker){margin-bottom:24px;color:var(--muted);font-size:13px;line-height:1.9}
+@media(max-width:760px){.page-intro{padding-top:118px;padding-bottom:58px}.contact-page-grid{grid-template-columns:1fr}.contact-page-card{padding:27px 23px}}
