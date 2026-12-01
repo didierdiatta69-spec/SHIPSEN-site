@@ -179,4 +179,62 @@ document.querySelectorAll("[data-carousel]").forEach((carousel, carouselIndex) =
   }, { passive: true });
   window.addEventListener("resize", update);
   update();
+
+  // Défilement automatique uniquement pour le carrousel des services.
+  if (carousel.closest("#services") && cards.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let autoTimer = null;
+    let resumeTimer = null;
+    let isVisible = true;
+
+    const stopAuto = () => {
+      if (autoTimer) window.clearInterval(autoTimer);
+      autoTimer = null;
+    };
+
+    const startAuto = () => {
+      stopAuto();
+      if (!isVisible || document.hidden) return;
+      autoTimer = window.setInterval(() => {
+        const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+        if (atEnd) {
+          track.scrollTo({ left: 0, behavior: "smooth" });
+        } else {
+          const nextIndex = (activeIndex + 1) % cards.length;
+          const firstLeft = cards[0].offsetLeft;
+          track.scrollTo({
+            left: cards[nextIndex].offsetLeft - firstLeft,
+            behavior: "smooth"
+          });
+        }
+      }, 4200);
+    };
+
+    const pauseForUser = () => {
+      stopAuto();
+      if (resumeTimer) window.clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(startAuto, 7000);
+    };
+
+    carousel.addEventListener("mouseenter", stopAuto);
+    carousel.addEventListener("mouseleave", startAuto);
+    carousel.addEventListener("focusin", stopAuto);
+    carousel.addEventListener("focusout", startAuto);
+    track.addEventListener("touchstart", pauseForUser, { passive: true });
+    track.addEventListener("pointerdown", pauseForUser);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopAuto();
+      else startAuto();
+    });
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        isVisible = entries[0].isIntersecting;
+        if (isVisible) startAuto();
+        else stopAuto();
+      }, { threshold: 0.25 });
+      observer.observe(carousel);
+    } else {
+      startAuto();
+    }
+  }
 });
