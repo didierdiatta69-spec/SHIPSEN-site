@@ -238,3 +238,13 @@ document.querySelectorAll("[data-carousel]").forEach((carousel, carouselIndex) =
     }
   }
 });
+
+
+// Navigation : indique clairement la page consultée.
+(() => {
+  const current = window.location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".main-nav a[href]").forEach((link) => {
+    const target = link.getAttribute("href").split("#")[0].replace("./", "");
+    if (target === current) link.setAttribute("aria-current", "page");
+  });
+})();
