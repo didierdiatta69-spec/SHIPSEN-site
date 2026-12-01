@@ -584,3 +584,37 @@ body{letter-spacing:-.08px}
  .faq-list.horizontal-track .faq-item{width:calc(100vw - 82px)}
 }
 @media(prefers-reduced-motion:reduce){.horizontal-track{scroll-behavior:auto}.carousel-arrow{transition:none}}
+
+
+/* SHIPSEN — finition premium des carrousels */
+.carousel-shell{align-items:center}
+.horizontal-track{scroll-padding-inline:12px;scroll-snap-stop:always}
+.horizontal-track>*{transition:box-shadow .25s,border-color .25s,opacity .25s}
+.service-grid.horizontal-track .service-card,
+.faq-list.horizontal-track .faq-item{border-radius:8px}
+.service-grid.horizontal-track .service-card:hover,
+.faq-list.horizontal-track .faq-item:hover{box-shadow:0 18px 42px rgba(7,27,51,.12)}
+.carousel-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 0}
+.carousel-pagination{display:flex;align-items:center;justify-content:center;gap:7px}
+.carousel-dot{width:7px;height:7px;padding:0;border:0;border-radius:20px;background:#c8d2dc;cursor:pointer;transition:width .2s,background .2s}
+.carousel-dot[aria-current="true"]{width:23px;background:var(--orange)}
+.carousel-counter{min-width:43px;color:#718197;font-size:10px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.carousel-arrow:disabled{opacity:.3;cursor:default;box-shadow:none;transform:none}
+.carousel-arrow:disabled:hover{background:#fff;border-color:#dce4ec;color:var(--navy)}
+.faq-list.horizontal-track .faq-item{border:1px solid #e5eaf0;border-radius:8px;background:#fff;box-shadow:0 8px 24px rgba(13,43,77,.04)}
+.faq-list.horizontal-track .faq-item[open]{border-color:rgba(244,154,50,.7);box-shadow:0 12px 30px rgba(13,43,77,.08)}
+.faq-list.horizontal-track .faq-item summary{position:relative;list-style:none;font-weight:800;color:var(--navy);cursor:pointer;line-height:1.5}
+.faq-list.horizontal-track .faq-item summary::-webkit-details-marker{display:none}
+.faq-list.horizontal-track .faq-item summary:after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff2e2;color:#a95f14;font-size:18px}
+.faq-list.horizontal-track .faq-item[open] summary:after{content:"−"}
+.faq-list.horizontal-track .faq-item p{color:#68798b;line-height:1.8}
+@media(max-width:760px){
+ .carousel-controls{margin-top:8px;gap:9px}
+ .carousel-counter{font-size:9px}
+ .carousel-dot{width:6px;height:6px}
+ .carousel-dot[aria-current="true"]{width:19px}
+ .horizontal-track{scroll-padding-inline:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ .horizontal-track>* ,.carousel-dot{transition:none}
+}
