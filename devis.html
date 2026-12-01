@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b35"><meta name="description" content="Décrivez votre besoin pour recevoir les modalités et coûts de votre demande d'achat ou de réexpédition.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:title" content="Demander un devis | SHIPSEN Sénégal"><meta property="og:description" content="Décrivez votre besoin pour recevoir les modalités et coûts de votre demande d'achat ou de réexpédition.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://shipsen.vercel.app/devis.html">
+<meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/679abad74b5e2f68ae779a73/8bff9f65-921d-4004-810c-40a4ac3399f8/Warehouse%2BWorkers.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shipsen.vercel.app/devis.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css"><script src="./script.js" defer></script><title>Demander un devis | SHIPSEN Sénégal</title></head><body>
+<a class="skip-link" href="#contenu">Aller au contenu</a><header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" aria-label="SHIPSEN, accueil">
+        <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="Emblème SHIPSEN">
+          <circle cx="29" cy="29" r="23" fill="none" stroke="currentColor" stroke-width="2.8"/>
+          <ellipse cx="29" cy="29" rx="10" ry="23" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M7 29h44M11 18h36M11 40h36" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".8"/>
+          <path d="M8 39c12 15 30 15 43 1" fill="none" stroke="#f49a32" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="m24 23 25-13-9 17-8 3-4 10-4-9-7-3z" fill="#fff"/>
+          <path d="M36 39h13v13H36z" fill="#f49a32"/>
+          <path d="m36 39 7-5 13 0-7 5z" fill="#ffc16c"/>
+        </svg>
+        <span class="brand-copy">
+          <span class="brand-name">SHIPSEN<span>.</span></span>
+          <span class="brand-tagline">Shop the world. We bring it to you.</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="./index.html">Accueil</a>
+        <a href="./services.html">Nos services</a>
+        <a href="./fonctionnement.html">Comment ça marche</a>
+        <a href="./suivi.html">Suivi colis</a>
+        <a href="./devis.html" class="nav-cta">Demander un devis</a>
+      </nav>
+    </div>
+  </header><main id="contenu"><section class="page-intro section-pad"><div class="container"><p class="section-kicker">COMMENÇONS ENSEMBLE</p><h1>Demander un devis</h1><p>Présentez votre projet. Notre équipe vous répondra avec les modalités et les coûts avant validation.</p></div></section><section class="quote-section section-pad" id="devis">
+      <div class="container quote-layout">
+        <div class="quote-intro">
+          <p class="section-kicker">COMMENÇONS ENSEMBLE</p>
+          <h2>Parlons de<br>votre prochain achat.</h2>
+          <p>Décrivez votre besoin en quelques instants. Votre demande sera préparée dans WhatsApp : vous pourrez la relire et l’envoyer à notre équipe.</p>
+          <div class="quote-contact"><span class="contact-icon">✆</span><div><small>UNE QUESTION RAPIDE ?</small><a href="https://wa.me/221784449783" target="_blank" rel="noopener noreferrer">+221 78 444 97 83</a></div></div>
+        </div>
+        <form id="devisForm" class="quote-form">
+          <div class="form-heading"><span>DEMANDE DE DEVIS</span><span>SHIPSEN / 01</span></div>
+          <div class="form-row">
+            <div class="form-group"><label for="nom">Nom complet *</label><input type="text" id="nom" name="nom" placeholder="Votre nom" autocomplete="name" required></div>
+            <div class="form-group"><label for="telephone">Téléphone WhatsApp *</label><input type="tel" id="telephone" name="telephone" placeholder="+221 7X XXX XX XX" autocomplete="tel" inputmode="tel" maxlength="24" required></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label for="email">Adresse e-mail</label><input type="email" id="email" name="email" placeholder="nom@exemple.com" autocomplete="email"></div>
+            <div class="form-group"><label for="service">Service souhaité *</label><select id="service" name="service" required><option value="">Sélectionnez</option><option value="Commande assistée">Commande assistée</option><option value="Réception et réexpédition">Réception et réexpédition</option><option value="Besoin de conseils">Je ne sais pas encore</option></select></div>
+          </div>
+          <div class="form-group"><label for="lienProduit">Lien du produit (si disponible)</label><input type="url" id="lienProduit" name="lienProduit" placeholder="https://..."></div>
+          <div class="form-group"><label for="details">Parlez-nous de votre besoin *</label><textarea id="details" name="details" rows="4" placeholder="Produit, quantité, pays d'achat, destination..." required></textarea></div>
+          <button class="button button-orange button-full" type="submit">Envoyer ma demande <span>↗</span></button>
+          <p class="form-privacy">En envoyant ce formulaire, WhatsApp s'ouvrira avec votre demande préremplie. Vous pourrez la vérifier avant l'envoi.</p>
+        </form>
+      </div>
+    </section><section class="faq-section section-pad" id="questions">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">AVANT DE VOUS LANCER</p>
+            <h2>Questions fréquentes</h2>
+          </div>
+          <p class="heading-aside">Les réponses essentielles pour comprendre le fonctionnement de SHIPSEN. Pour un cas particulier, notre équipe reste disponible sur WhatsApp.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Comment demander un devis ?</summary>
+            <p>Remplissez le formulaire de demande sur cette page ou contactez-nous sur WhatsApp. Nous étudierons les informations transmises et vous communiquerons les modalités et les coûts avant toute validation.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Je peux commander moi-même sur un site étranger ?</summary>
+            <p>Oui. Si vous avez déjà passé votre commande, contactez SHIPSEN avant son expédition afin que nous échangions sur les possibilités de réception et de réexpédition.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quels pays sont actuellement concernés ?</summary>
+            <p>SHIPSEN prépare son service pilote au départ de la France vers le Sénégal. Contactez-nous pour confirmer la faisabilité de votre demande avant de commander.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Le suivi du colis est-il automatique ?</summary>
+            <p>Pas encore. Le suivi est actuellement assuré par notre équipe : indiquez votre référence dans la rubrique « Suivi colis » pour demander une mise à jour sur WhatsApp.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quand dois-je payer ?</summary>
+            <p>Les coûts et les modalités de paiement sont communiqués au préalable pour votre demande. N’effectuez aucun achat ou envoi au nom de SHIPSEN sans avoir reçu et accepté les informations correspondantes.</p>
+          </details>
+        </div>
+      </div>
+    </section></main><footer class="site-footer" id="contact">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="./index.html">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="29" cy="29" r="23" fill="none" stroke="currentColor" stroke-width="2.8"/><ellipse cx="29" cy="29" rx="10" ry="23" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 29h44M11 18h36M11 40h36" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 39c12 15 30 15 43 1" fill="none" stroke="#f49a32" stroke-width="3.5" stroke-linecap="round"/><path d="m24 23 25-13-9 17-8 3-4 10-4-9-7-3z" fill="#fff"/><path d="M36 39h13v13H36z" fill="#f49a32"/></svg>
+          <span class="brand-copy"><span class="brand-name">SHIPSEN<span>.</span></span><span class="brand-tagline">Shop the world. We bring it to you.</span></span>
+        </a>
+        <p>Votre passerelle vers les achats internationaux et la réexpédition de colis vers le Sénégal.</p>
+      </div>
+      <div class="footer-column"><h3>Explorer</h3><a href="./services.html">Nos services</a><a href="./fonctionnement.html">Comment ça marche</a><a href="./suivi.html">Suivi colis</a><a href="./index.html#questions">Questions fréquentes</a><a href="./devis.html">Demander un devis</a></div>
+      <div class="footer-column"><h3>Nous contacter</h3><a href="https://wa.me/221784449783" target="_blank" rel="noopener noreferrer">WhatsApp : +221 78 444 97 83</a><a href="#devis">Envoyer une demande</a><span class="footer-location">Sénégal</span></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="currentYear">2026</span> SHIPSEN. Tous droits réservés.</span><span>Le monde, plus proche de vous.</span></div>
+  </footer><a class="whatsapp-float" href="https://wa.me/221784449783?text=Bonjour%20SHIPSEN%2C%20je%20souhaite%20avoir%20des%20informations." target="_blank" rel="noopener noreferrer" aria-label="Contacter SHIPSEN sur WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a12.8 12.8 0 0 0-11 19.3L3.3 29l6.9-1.8A12.9 12.9 0 1 0 16 3zm0 23.5c-2 0-4-.5-5.7-1.6l-.4-.2-4.1 1.1 1.1-4-.3-.4A10.4 10.4 0 1 1 16 26.5zm5.7-7.8c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.5 8.5 0 0 1-2.5-1.5 9.3 9.3 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.3c-.3-.6-.6-.5-.8-.5h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.6 1.1 3 1.2 3.2a11.8 11.8 0 0 0 4.5 4c.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.2-.2-.5-.3z"/></svg>
+    <span>WhatsApp</span>
+  </a></body></html>
