@@ -92,3 +92,17 @@ if (formulaireSuivi) {
 // Année dynamique dans le pied de page
 const annee = document.getElementById("currentYear");
 if (annee) annee.textContent = new Date().getFullYear();
+
+
+// Fermeture du menu mobile avec la touche Échap
+if (boutonMenu && navigation) {
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && boutonMenu.getAttribute("aria-expanded") === "true") {
+      boutonMenu.setAttribute("aria-expanded", "false");
+      boutonMenu.setAttribute("aria-label", "Ouvrir le menu");
+      navigation.classList.remove("is-open");
+      document.body.classList.remove("menu-open");
+      boutonMenu.focus();
+    }
+  });
+}
