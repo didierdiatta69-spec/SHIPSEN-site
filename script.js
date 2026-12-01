@@ -1,4 +1,6 @@
-// SHIPSEN — navigation et formulaires WhatsApp
+// SHIPSEN — navigation accessible et formulaires WhatsApp
+"use strict";
+
 const NUMERO_WHATSAPP = "221784449783";
 
 function ouvrirWhatsApp(message) {
@@ -6,103 +8,90 @@ function ouvrirWhatsApp(message) {
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
-// Menu mobile accessible
 const boutonMenu = document.querySelector(".menu-toggle");
 const navigation = document.getElementById("main-nav");
 
+function fermerMenu() {
+  if (!boutonMenu || !navigation) return;
+  boutonMenu.setAttribute("aria-expanded", "false");
+  boutonMenu.setAttribute("aria-label", "Ouvrir le menu");
+  navigation.classList.remove("is-open");
+  document.body.classList.remove("menu-open");
+}
+
 if (boutonMenu && navigation) {
   boutonMenu.addEventListener("click", () => {
-    const ouvert = boutonMenu.getAttribute("aria-expanded") === "true";
-    boutonMenu.setAttribute("aria-expanded", String(!ouvert));
-    boutonMenu.setAttribute("aria-label", ouvert ? "Ouvrir le menu" : "Fermer le menu");
-    navigation.classList.toggle("is-open", !ouvert);
-    document.body.classList.toggle("menu-open", !ouvert);
+    const ouvrir = boutonMenu.getAttribute("aria-expanded") !== "true";
+    boutonMenu.setAttribute("aria-expanded", String(ouvrir));
+    boutonMenu.setAttribute("aria-label", ouvrir ? "Fermer le menu" : "Ouvrir le menu");
+    navigation.classList.toggle("is-open", ouvrir);
+    document.body.classList.toggle("menu-open", ouvrir);
   });
 
   navigation.querySelectorAll("a").forEach((lien) => {
-    lien.addEventListener("click", () => {
-      boutonMenu.setAttribute("aria-expanded", "false");
-      boutonMenu.setAttribute("aria-label", "Ouvrir le menu");
-      navigation.classList.remove("is-open");
-      document.body.classList.remove("menu-open");
-    });
+    lien.addEventListener("click", fermerMenu);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && boutonMenu.getAttribute("aria-expanded") === "true") {
+      fermerMenu();
+      boutonMenu.focus();
+    }
   });
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 760) {
-      boutonMenu.setAttribute("aria-expanded", "false");
-      boutonMenu.setAttribute("aria-label", "Ouvrir le menu");
-      navigation.classList.remove("is-open");
-      document.body.classList.remove("menu-open");
-    }
+    if (window.innerWidth > 760) fermerMenu();
   });
 }
 
-// Demande de devis
 const formulaireDevis = document.getElementById("devisForm");
 
 if (formulaireDevis) {
   formulaireDevis.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (!formulaireDevis.reportValidity()) return;
 
-    const nom = document.getElementById("nom").value.trim();
-    const telephone = document.getElementById("telephone").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const service = document.getElementById("service").value;
-    const lienProduit = document.getElementById("lienProduit").value.trim();
-    const details = document.getElementById("details").value.trim();
+    const valeur = (id) => document.getElementById(id).value.trim();
+    const nom = valeur("nom");
+    const telephone = valeur("telephone");
+    const email = valeur("email");
+    const service = valeur("service");
+    const lienProduit = valeur("lienProduit");
+    const details = valeur("details");
 
     const message = [
-      "NOUVELLE DEMANDE DE DEVIS — SHIPSEN",
+      "Bonjour SHIPSEN, je souhaite faire une demande de devis.",
       "",
-      "Nom : " + nom,
-      "Téléphone : " + telephone,
-      "E-mail : " + (email || "Non renseigné"),
-      "Service : " + service,
-      "Lien du produit : " + (lienProduit || "Non fourni"),
-      "Détails : " + details
+      "NOM : " + nom,
+      "TÉLÉPHONE : " + telephone,
+      "E-MAIL : " + (email || "Non renseigné"),
+      "SERVICE : " + service,
+      "LIEN DU PRODUIT : " + (lienProduit || "Non fourni"),
+      "MON BESOIN : " + details,
+      "",
+      "Merci de m'indiquer les modalités et les coûts avant validation."
     ].join("\n");
 
     ouvrirWhatsApp(message);
   });
 }
 
-// Demande de mise à jour du suivi
 const formulaireSuivi = document.getElementById("suiviForm");
 
 if (formulaireSuivi) {
   formulaireSuivi.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (!formulaireSuivi.reportValidity()) return;
 
-    const champReference = document.getElementById("reference");
-    const reference = champReference.value.trim();
-
-    if (!reference) {
-      champReference.focus();
-      return;
-    }
+    const reference = document.getElementById("reference").value.trim();
+    if (!reference) return;
 
     ouvrirWhatsApp(
-      "Bonjour SHIPSEN, je souhaite une mise à jour concernant mon colis.\n" +
-      "Référence de mon dossier : " + reference
+      "Bonjour SHIPSEN, je souhaite une mise à jour concernant mon dossier.\n" +
+      "Référence : " + reference
     );
   });
 }
 
-// Année dynamique dans le pied de page
 const annee = document.getElementById("currentYear");
 if (annee) annee.textContent = new Date().getFullYear();
-
-
-// Fermeture du menu mobile avec la touche Échap
-if (boutonMenu && navigation) {
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && boutonMenu.getAttribute("aria-expanded") === "true") {
-      boutonMenu.setAttribute("aria-expanded", "false");
-      boutonMenu.setAttribute("aria-label", "Ouvrir le menu");
-      navigation.classList.remove("is-open");
-      document.body.classList.remove("menu-open");
-      boutonMenu.focus();
-    }
-  });
-}
