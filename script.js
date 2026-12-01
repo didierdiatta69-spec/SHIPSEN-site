@@ -95,3 +95,25 @@ if (formulaireSuivi) {
 
 const annee = document.getElementById("currentYear");
 if (annee) annee.textContent = new Date().getFullYear();
+
+
+// Carrousels SHIPSEN : navigation par flèches, balayage tactile natif.
+document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+  const track = carousel.querySelector("[data-track]");
+  const prev = carousel.querySelector(".carousel-prev");
+  const next = carousel.querySelector(".carousel-next");
+  if (!track) return;
+
+  const distance = () => Math.max(240, Math.round(track.clientWidth * 0.82));
+  if (prev) prev.addEventListener("click", () => track.scrollBy({ left: -distance(), behavior: "smooth" }));
+  if (next) next.addEventListener("click", () => track.scrollBy({ left: distance(), behavior: "smooth" }));
+
+  const updateArrows = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    if (prev) prev.disabled = track.scrollLeft <= 3;
+    if (next) next.disabled = track.scrollLeft >= max - 3;
+  };
+  track.addEventListener("scroll", updateArrows, { passive: true });
+  window.addEventListener("resize", updateArrows);
+  updateArrows();
+});
