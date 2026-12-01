@@ -392,3 +392,90 @@ body{letter-spacing:-.08px}
 .visual-proof-note{margin-top:17px;color:#8997a6;font-size:10px;line-height:1.6}
 @media(max-width:900px){.visual-proof-grid{grid-template-columns:1fr 1fr}.visual-proof-large{grid-column:1/-1;min-height:350px}.visual-proof-card{min-height:320px}}
 @media(max-width:600px){.visual-proof-grid{grid-template-columns:1fr;gap:14px}.visual-proof-large{grid-column:auto;min-height:350px}.visual-proof-card{min-height:310px;border-radius:14px}.visual-proof-caption{left:20px;right:20px;bottom:20px}.visual-proof-caption h3{font-size:20px}.visual-proof-large .visual-proof-caption h3{font-size:23px}}
+
+
+/* SHIPSEN — mise en page bureau : sections en colonnes et rythme horizontal */
+@media (min-width: 761px) {
+  .container { width: min(1280px, calc(100% - 80px)); }
+  .section-pad { padding-block: 76px; }
+  .section-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .72fr);
+    align-items: end;
+    gap: 56px;
+    margin-bottom: 36px;
+  }
+  .heading-aside { max-width: 440px; justify-self: end; }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(40px, 6vw, 100px);
+  }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .service-card {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .service-card > p { max-width: 560px; }
+  .service-card .text-link { margin-top: auto; padding-top: 22px; }
+  .visual-proof-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 18px;
+  }
+  .visual-proof-card,
+  .visual-proof-large { min-height: 360px; }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .step, .step + .step {
+    min-height: 230px;
+    padding: 24px 20px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 14px;
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(48px, 7vw, 110px);
+  }
+  .tracking-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, .82fr);
+    align-items: center;
+    gap: clamp(48px, 7vw, 100px);
+  }
+  .quote-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, .78fr) minmax(0, 1.22fr);
+    align-items: start;
+    gap: clamp(48px, 7vw, 100px);
+  }
+  .footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr .8fr 1fr;
+    gap: 56px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .container { width: calc(100% - 52px); }
+  .main-nav { gap: 12px; }
+  .main-nav > a { font-size: 10px; }
+  .header-inner { width: calc(100% - 44px); }
+  .section-pad { padding-block: 64px; }
+  .visual-proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visual-proof-large { grid-column: 1 / -1; min-height: 300px; }
+  .visual-proof-card { min-height: 280px; }
+  .tracking-layout { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .quote-layout { gap: 34px; }
+}
