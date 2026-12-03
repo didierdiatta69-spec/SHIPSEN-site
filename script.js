@@ -90,12 +90,19 @@ if (formulaireSuivi) {
     if (!formulaireSuivi.reportValidity()) return;
 
     const reference = document.getElementById("reference").value.trim();
-    if (!reference) return;
+    const nom = document.getElementById("suiviNom").value.trim();
+    const telephone = document.getElementById("suiviTelephone").value.trim();
+    const details = document.getElementById("suiviDetails").value.trim();
+    if (!reference || !nom || !telephone) return;
 
-    ouvrirWhatsApp(
-      "Bonjour SHIPSEN, je souhaite une mise à jour concernant mon dossier.\n" +
-      "Référence : " + reference
-    );
+    ouvrirWhatsApp([
+      "Bonjour SHIPSEN, je souhaite une mise à jour concernant mon dossier.",
+      "",
+      "RÉFÉRENCE : " + reference,
+      "NOM : " + nom,
+      "TÉLÉPHONE : " + telephone,
+      "PRÉCISION : " + (details || "Aucune")
+    ].join("\n"));
   });
 }
 
