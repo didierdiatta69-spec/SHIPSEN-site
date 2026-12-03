@@ -47,8 +47,14 @@
           <h3>Demander une mise à jour</h3>
           <label for="reference">Référence de votre dossier</label>
           <input type="text" id="reference" name="reference" placeholder="Ex. : SHP-2026-001" autocomplete="off" maxlength="60" required>
-          <button class="button button-orange button-full" type="submit">Continuer sur WhatsApp <span>↗</span></button>
-          <small>Notre équipe pourra retrouver votre demande grâce à cette référence.</small>
+          <label for="suiviNom">Votre nom</label>
+          <input type="text" id="suiviNom" name="suiviNom" placeholder="Nom et prénom" autocomplete="name" maxlength="100" required>
+          <label for="suiviTelephone">Votre numéro de téléphone</label>
+          <input type="tel" id="suiviTelephone" name="suiviTelephone" placeholder="Ex. : +221 77 000 00 00" autocomplete="tel" maxlength="30" required>
+          <label for="suiviDetails">Précision (facultatif)</label>
+          <textarea id="suiviDetails" name="suiviDetails" rows="3" maxlength="500" placeholder="Ex. : Je souhaite connaître l'état actuel de mon colis."></textarea>
+          <button class="button button-orange button-full" type="submit">Demander une mise à jour sur WhatsApp <span>↗</span></button>
+          <small>Votre demande sera envoyée à notre équipe. Nous vous répondrons après vérification de votre dossier. Ce formulaire ne fournit pas de suivi automatique en temps réel.</small>
         </form>
       </div>
     </section></main><footer class="site-footer" id="contact">
