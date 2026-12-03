@@ -56,7 +56,10 @@ if (formulaireDevis) {
     const telephone = valeur("telephone");
     const email = valeur("email");
     const service = valeur("service");
+    const categorie = valeur("categorie");
+    const quantite = valeur("quantite");
     const lienProduit = valeur("lienProduit");
+    const ville = valeur("ville");
     const details = valeur("details");
 
     const message = [
@@ -66,7 +69,10 @@ if (formulaireDevis) {
       "TÉLÉPHONE : " + telephone,
       "E-MAIL : " + (email || "Non renseigné"),
       "SERVICE : " + service,
+      "TYPE DE PRODUIT : " + (categorie || "Non précisé"),
+      "QUANTITÉ : " + (quantite || "Non précisée"),
       "LIEN DU PRODUIT : " + (lienProduit || "Non fourni"),
+      "VILLE DE RÉCEPTION : " + ville,
       "MON BESOIN : " + details,
       "",
       "Merci de m'indiquer les modalités et les coûts avant validation."
