@@ -52,7 +52,12 @@
             <div class="form-group"><label for="email">Adresse e-mail</label><input type="email" id="email" name="email" placeholder="nom@exemple.com" autocomplete="email"></div>
             <div class="form-group"><label for="service">Service souhaité *</label><select id="service" name="service" required><option value="">Sélectionnez</option><option value="Commande assistée">Commande assistée</option><option value="Réception et réexpédition">Réception et réexpédition</option><option value="Besoin de conseils">Je ne sais pas encore</option></select></div>
           </div>
+          <div class="form-row">
+            <div class="form-group"><label for="categorie">Type de produit</label><select id="categorie" name="categorie"><option value="">Sélectionnez si connu</option><option>Vêtements</option><option>Chaussures</option><option>Accessoires téléphoniques</option><option>Informatique / électronique</option><option>Autre</option></select></div>
+            <div class="form-group"><label for="quantite">Quantité souhaitée</label><input type="number" id="quantite" name="quantite" min="1" max="999" inputmode="numeric" placeholder="Ex. : 2"></div>
+          </div>
           <div class="form-group"><label for="lienProduit">Lien du produit (si disponible)</label><input type="url" id="lienProduit" name="lienProduit" placeholder="https://..."></div>
+          <div class="form-group"><label for="ville">Ville de réception au Sénégal *</label><input type="text" id="ville" name="ville" placeholder="Ex. : Ziguinchor, Dakar..." autocomplete="address-level2" required></div>
           <div class="form-group"><label for="details">Parlez-nous de votre besoin *</label><textarea id="details" name="details" rows="4" placeholder="Produit, quantité, pays d'achat, destination..." required></textarea></div>
           <button class="button button-orange button-full" type="submit">Envoyer ma demande <span>↗</span></button>
           <p class="form-privacy">En envoyant ce formulaire, WhatsApp s'ouvrira avec votre demande préremplie. Vous pourrez la vérifier avant l'envoi.</p>
